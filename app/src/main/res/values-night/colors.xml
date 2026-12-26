@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#7FD1AC</color>
+    <color name="on_primary">#07301F</color>
+    <color name="primary_container">#1F4D39</color>
+    <color name="on_primary_container">#D3EFE0</color>
+    <color name="secondary">#B3CCBE</color>
+    <color name="on_secondary">#1F352A</color>
+    <color name="secondary_container">#2C4438</color>
+    <color name="on_secondary_container">#D3E8DB</color>
+    <color name="background">#111413</color>
+    <color name="card">#1D2120</color>
+    <color name="field">#272C2A</color>
+    <color name="on_surface">#E3E6E4</color>
+    <color name="on_surface_variant">#A9B1AD</color>
+    <color name="outline">#69716D</color>
+    <color name="outline_variant">#3A403D</color>
+    <color name="track">#343A37</color>
+    <color name="error">#FFB4AB</color>
+    <color name="sleep">#9A7BD6</color>
+    <color name="sleep_light">#54467A</color>
+    <color name="sleep_tip">#2A2538</color>
+    <color name="exercise">#F58549</color>
+    <color name="water">#4FA3E8</color>
+    <color name="mood">#EDB03A</color>
+    <color name="water_light">#2B5073</color>
+    <color name="exercise_tip">#35261D</color>
+    <color name="water_tip">#1D2B38</color>
+    <color name="mood_tip">#352C19</color>
+</resources>

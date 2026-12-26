@@ -1,0 +1,150 @@
+<resources>
+    <string name="app_name">WellnessApp</string>
+    <string name="register_your_account">Create your account</string>
+    <string name="username">Username</string>
+    <string name="display_name_optional">Display name (optional)</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="submit">Sign up</string>
+    <string name="register_success">Account created, welcome %1$s</string>
+    <string name="error_username_format">Use 3-30 letters, digits or underscores</string>
+    <string name="error_password_length">Password must be at least 8 characters</string>
+    <string name="error_password_mismatch">The two passwords do not match</string>
+    <string name="error_network">Cannot reach the server</string>
+    <string name="error_unknown">Request failed: HTTP %1$d</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login">Log in</string>
+    <string name="create_account">Create account</string>
+    <string name="login_welcome">Welcome, %1$s</string>
+    <string name="error_username_required">Username is required</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_invalid_login">Invalid username or password</string>
+    <string name="logout">Logout</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_records">Records</string>
+    <string name="tab_insights">Insights</string>
+    <string name="tab_chat">Chat</string>
+    <string name="tab_profile">Profile</string>
+    <string name="signed_in_as">Signed in as %1$s</string>
+    <string name="no_records_yet">No records on this day</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="sun">Sun</string>
+    <string name="mon">Mon</string>
+    <string name="tue">Tue</string>
+    <string name="wed">Wed</string>
+    <string name="thu">Thu</string>
+    <string name="fri">Fri</string>
+    <string name="sat">Sat</string>
+    <string name="add_record">Add record</string>
+    <string name="edit_record">Edit record</string>
+    <string name="record_type">Type</string>
+    <string name="sleep_kind">Sleep kind</string>
+    <string name="exercise_type">Exercise type</string>
+    <string name="record_date">Date</string>
+    <string name="date_format_hint">yyyy-MM-dd</string>
+    <string name="record_value">Value</string>
+    <string name="record_note">Note (optional)</string>
+    <string name="save">Save</string>
+    <string name="record_saved">Saved</string>
+    <string name="error_value_required">Please enter a number</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm">Delete this record?</string>
+    <string name="cancel">Cancel</string>
+    <string name="record_deleted">Deleted</string>
+    <string name="thinking">Thinking…</string>
+    <string name="message_hint">Type a message</string>
+    <string name="send">Send</string>
+    <string name="hello">Hello, %1$s</string>
+    <string name="last_7_days">Your last 7 days</string>
+    <string name="summary_sleep">Sleep</string>
+    <string name="summary_exercise">Exercise</string>
+    <string name="summary_water">Water</string>
+    <string name="summary_mood">Mood</string>
+    <string name="unit_sleep">hours / night</string>
+    <string name="unit_exercise">min / week</string>
+    <string name="unit_water">ml / day</string>
+    <string name="unit_mood">/ 5</string>
+    <string name="insights">Insights and advice</string>
+    <string name="above_goal">You reached your goal, with %1$s %2$s on average.</string>
+    <string name="below_goal">You are %1$s %2$s below your goal.</string>
+    <string name="average_only">Your average is %1$s %2$s.</string>
+    <string name="log_more">Log at least 3 days to see how you are doing.</string>
+    <string name="tip_log">Adding a record takes a few seconds.</string>
+    <string name="tip_sleep">Keep the same bedtime and wake-up time, including weekends.</string>
+    <string name="tip_sleep_low">Try going to bed 30 minutes earlier, and put your phone away before bed.</string>
+    <string name="tip_exercise">Great work. Take a rest day when you feel tired.</string>
+    <string name="tip_exercise_low">Try a 20-minute walk on the days you have not moved much.</string>
+    <string name="tip_water">Keep it up. Drink a little more on hot days or when you exercise.</string>
+    <string name="tip_water_low">Keep a bottle on your desk and drink a glass with every meal.</string>
+    <string name="tip_mood">Add a short note with your mood to see what makes a good day.</string>
+    <string name="tip_mood_low">It has been a hard week. Talking to someone you trust can help.</string>
+    <string name="type_records">%1$s records</string>
+    <string name="no_week_records">No records in the last 7 days</string>
+    <string name="goal_legend">The line is your goal. Vivid bars reached it.</string>
+    <string name="stat_on_goal">On goal</string>
+    <string name="stat_shortest">Shortest (h)</string>
+    <string name="stat_longest">Longest (h)</string>
+    <string name="stat_naps">Naps (h)</string>
+    <string name="stat_active_days">Active days</string>
+    <string name="stat_sessions">Sessions</string>
+    <string name="stat_best_day">Best day (min)</string>
+    <string name="stat_total">Total (min)</string>
+    <string name="stat_lowest_ml">Lowest (ml)</string>
+    <string name="stat_highest_ml">Highest (ml)</string>
+    <string name="stat_days_logged">Days logged</string>
+    <string name="stat_lowest">Lowest</string>
+    <string name="stat_highest">Highest</string>
+    <string name="stat_good_days">Days at 4+</string>
+    <string name="ask_question">Ask a question</string>
+    <string name="approval_count">Waiting for your approval (%1$d)</string>
+    <string name="today">Today</string>
+    <string name="nothing_today">Nothing logged yet today</string>
+    <string name="no_value">–</string>
+    <string name="back">Back</string>
+    <string name="mood_days">Logged on %1$d of 7 days</string>
+    <string name="goal_value">Goal: %1$s %2$s</string>
+    <string name="my_goals">My goals</string>
+    <string name="save_goals">Save goals</string>
+    <string name="goals_saved">Goals saved</string>
+    <string name="goal_range">%1$s to %2$s</string>
+    <string name="error_goal_range">Enter a number from %1$s to %2$s</string>
+    <string name="no_goal">No active goal</string>
+    <string name="not_enough_data">Not enough data</string>
+    <string name="ai_analysis">AI analysis</string>
+    <string name="analyse_hint">Get a summary of your last 7 days and suggestions from AI.</string>
+    <string name="analyse_my_week">Analyse my week</string>
+    <string name="waiting_for_approval">Waiting for your approval</string>
+    <string name="no_pending_actions">Nothing to approve</string>
+    <string name="approve">Approve</string>
+    <string name="reject">Reject</string>
+    <string name="action_approved">Approved</string>
+    <string name="action_rejected">Rejected</string>
+    <string name="my_reminders">My reminders</string>
+    <string name="no_reminders">No reminders yet</string>
+    <string name="every_day">Every day</string>
+    <string name="once">Once</string>
+    <string name="delete_reminder_confirm">Delete this reminder?</string>
+    <string name="allow_auto_reminders">Let AI create reminders</string>
+    <string name="reminder_window">Only between %1$s and %2$s</string>
+    <string-array name="record_types">
+        <item>SLEEP</item>
+        <item>EXERCISE</item>
+        <item>WATER</item>
+        <item>MOOD</item>
+    </string-array>
+    <string-array name="record_sleep_kinds">
+        <item>MAIN</item>
+        <item>NAP</item>
+    </string-array>
+    <string-array name="record_exercise_types">
+        <item>WALKING</item>
+        <item>RUNNING</item>
+        <item>CYCLING</item>
+        <item>SWIMMING</item>
+        <item>GYM</item>
+        <item>YOGA</item>
+        <item>BALL</item>
+        <item>OTHER</item>
+    </string-array>
+</resources>
