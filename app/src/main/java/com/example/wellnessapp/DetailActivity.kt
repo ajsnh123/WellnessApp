@@ -29,6 +29,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+// Author: ajsnh123
 class DetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDetailBinding

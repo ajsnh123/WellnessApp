@@ -8,6 +8,7 @@ import android.widget.BaseAdapter
 import com.example.wellnessapp.databinding.RowDayBinding
 import java.time.LocalDate
 
+// Author: ajsnh123
 class CalendarAdapter(
     private val context: Context,
     private val days: List<LocalDate?>,

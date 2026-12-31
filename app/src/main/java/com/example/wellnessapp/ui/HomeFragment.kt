@@ -24,6 +24,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
+// Author: ajsnh123
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null

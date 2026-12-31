@@ -44,6 +44,17 @@
     <string name="record_date">Date</string>
     <string name="date_format_hint">yyyy-MM-dd</string>
     <string name="record_value">Value</string>
+    <string name="value_sleep">Hours (up to 24)</string>
+    <string name="value_exercise">Minutes (up to 1440)</string>
+    <string name="value_water">Millilitres (up to 20000)</string>
+    <string name="value_mood">Mood (1 = low, 5 = great)</string>
+    <string name="invalid_value">Enter a positive value within the range shown</string>
+    <string name="invalid_mood">Enter a whole number from 1 to 5</string>
+    <string name="ai_unavailable">The AI assistant is unavailable. Please try again later.</string>
+    <string name="edit_window">Change reminder hours</string>
+    <string name="window_start">Start time</string>
+    <string name="window_end">End time</string>
+    <string name="invalid_window">End time must be later than start time</string>
     <string name="record_note">Note (optional)</string>
     <string name="save">Save</string>
     <string name="record_saved">Saved</string>

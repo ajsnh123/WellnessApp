@@ -4,6 +4,7 @@ import com.example.wellnessapp.WellnessApplication
 import okhttp3.Interceptor
 import okhttp3.Response
 
+// Author: ajsnh123
 class AuthInterceptor : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {

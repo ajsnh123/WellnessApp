@@ -7,6 +7,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.wellnessapp.databinding.ActivityChatBinding
 
+// Author: ajsnh123
 class ChatActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityChatBinding

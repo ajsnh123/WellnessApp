@@ -8,6 +8,7 @@ import android.widget.BaseAdapter
 import com.example.wellnessapp.databinding.RowActionBinding
 import com.example.wellnessapp.model.PendingAction
 
+// Author: ajsnh123
 class ActionAdapter(
     private val context: Context,
     private val actions: List<PendingAction>,
