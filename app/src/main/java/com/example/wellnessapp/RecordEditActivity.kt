@@ -1,5 +1,6 @@
 package com.example.wellnessapp
 
+import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -19,6 +20,7 @@ import com.example.wellnessapp.network.problem
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
+// Author: ajsnh123 (original), Chen Qijiang (updates)
 class RecordEditActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRecordEditBinding
@@ -47,6 +49,18 @@ class RecordEditActivity : AppCompatActivity() {
         binding.apply {
             editDate.setText(intent.getStringExtra("record_date") ?: LocalDate.now().toString())
 
+            editDate.isFocusable = false
+            editDate.setOnClickListener {
+                val date = LocalDate.parse(editDate.text.toString())
+                DatePickerDialog(this@RecordEditActivity, { _, year, month, day ->
+                    editDate.setText(LocalDate.of(year, month + 1, day).toString())
+                    layoutDate.error = null
+                }, date.year, date.monthValue - 1, date.dayOfMonth).apply {
+                    datePicker.maxDate = System.currentTimeMillis()
+                    show()
+                }
+            }
+
             spinnerType.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onItemSelected(
                     parent: AdapterView<*>?,
@@ -55,6 +69,13 @@ class RecordEditActivity : AppCompatActivity() {
                     id: Long
                 ) {
                     val selected = spinnerType.selectedItem.toString()
+                    layoutValue.error = null
+                    layoutValue.hint = getString(when (selected) {
+                        "SLEEP" -> R.string.value_sleep
+                        "EXERCISE" -> R.string.value_exercise
+                        "WATER" -> R.string.value_water
+                        else -> R.string.value_mood
+                    })
                     if (selected == "SLEEP") {
                         groupSleepKind.visibility = View.VISIBLE
                     } else {
@@ -87,6 +108,16 @@ class RecordEditActivity : AppCompatActivity() {
                 layoutValue.error = getString(R.string.error_value_required)
                 return
             }
+            val valid = when (type) {
+                "SLEEP" -> value > 0 && value <= 24
+                "EXERCISE" -> value > 0 && value <= 1440
+                "WATER" -> value > 0 && value <= 20000
+                else -> value in 1.0..5.0 && value % 1.0 == 0.0
+            }
+            if (!valid) {
+                layoutValue.error = getString(if (type == "MOOD") R.string.invalid_mood else R.string.invalid_value)
+                return
+            }
             var sleepKind: String? = null
             if (type == "SLEEP") {
                 sleepKind = spinnerSleepKind.selectedItem.toString()
@@ -96,6 +127,7 @@ class RecordEditActivity : AppCompatActivity() {
                 exerciseType = spinnerExerciseType.selectedItem.toString()
             }
 
+            buttonSave.isEnabled = false
             val request = RecordRequest(type, editDate.text.toString().trim(), value, sleepKind, note.ifEmpty { null }, exerciseType)
             lifecycleScope.launch {
                 try {
@@ -125,6 +157,8 @@ class RecordEditActivity : AppCompatActivity() {
                 }catch (e : Exception){
                     Log.e("RecordEdit", "request failed", e)
                     showToast(getString(R.string.error_network))
+                } finally {
+                    buttonSave.isEnabled = true
                 }
             }
         }

@@ -14,6 +14,7 @@ import com.example.wellnessapp.network.RetrofitClient
 import com.example.wellnessapp.network.problem
 import kotlinx.coroutines.launch
 
+// Author: ajsnh123
 class RegisterActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegisterBinding

@@ -9,6 +9,7 @@ import com.example.wellnessapp.databinding.RowRecordBinding
 import com.example.wellnessapp.model.HealthRecord
 
 
+// Author: ajsnh123
 class RecordAdapter(
 
     private val context: Context,

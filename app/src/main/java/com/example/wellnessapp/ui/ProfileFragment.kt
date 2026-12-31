@@ -1,5 +1,6 @@
 package com.example.wellnessapp.ui
 
+import android.app.TimePickerDialog
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -20,8 +21,10 @@ import com.example.wellnessapp.network.RetrofitClient
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlin.math.log
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 
+// Author: ajsnh123 (original), Chen Qijiang (updates)
 class ProfileFragment : Fragment() {
 
     private var _binding: FragmentProfileBinding? = null
@@ -117,8 +120,10 @@ class ProfileFragment : Fragment() {
         binding.switchAutoReminders.isChecked = preferences.allowAutoReminders
         binding.switchAutoReminders.isEnabled = true
         binding.switchAutoReminders.setOnCheckedChangeListener { _, isChecked ->
-            savePreferences(preferences, isChecked)
+            savePreferences(preferences, preferences.copy(allowAutoReminders = isChecked))
         }
+        binding.buttonWindow.isEnabled = true
+        binding.buttonWindow.setOnClickListener { editWindow(preferences) }
         binding.textViewWindow.text = getString(
             R.string.reminder_window,
             preferences.reminderWindowStart,
@@ -126,13 +131,40 @@ class ProfileFragment : Fragment() {
         )
     }
 
-    private fun savePreferences(old: Preferences, allowed: Boolean) {
+    private fun editWindow(old: Preferences) {
+        val format = DateTimeFormatter.ofPattern("HH:mm")
+        pickTime(R.string.window_start, old.reminderWindowStart) { start ->
+            pickTime(R.string.window_end, old.reminderWindowEnd) { end ->
+                if (start >= end) {
+                    showMessage(getString(R.string.invalid_window))
+                } else {
+                    savePreferences(old, old.copy(
+                        reminderWindowStart = start.format(format),
+                        reminderWindowEnd = end.format(format)
+                    ))
+                }
+            }
+        }
+    }
+
+    private fun pickTime(title: Int, value: String, onPicked: (LocalTime) -> Unit) {
+        val time = LocalTime.parse(value)
+        TimePickerDialog(requireContext(), { _, hour, minute ->
+            onPicked(LocalTime.of(hour, minute))
+        }, time.hour, time.minute, true).apply {
+            setTitle(title)
+            show()
+        }
+    }
+
+    private fun savePreferences(old: Preferences, updated: Preferences) {
+        binding.buttonWindow.isEnabled = false
         binding.switchAutoReminders.isEnabled = false
 
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val response =
-                    RetrofitClient.api.updatePreferences(old.copy(allowAutoReminders = allowed))
+                    RetrofitClient.api.updatePreferences(updated)
                 val body = response.body()
                 if (response.isSuccessful && body != null) {
                     showPreferences(body)
@@ -174,21 +206,21 @@ class ProfileFragment : Fragment() {
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
     }
 
-    private fun logout(){
-        binding.apply{
+    private fun logout() {
+        binding.apply {
             buttonLogout.isEnabled = false
 
             viewLifecycleOwner.lifecycleScope.launch {
-                try{
-                   val response = RetrofitClient.api.logout()
-                }catch (e : Exception){
-                    Log.e("Logout", "request failed", e)
-                }finally {
+                try {
+                    RetrofitClient.api.logout()
+                } catch (e: Exception) {
+                    if (isActive) Log.e("Logout", "request failed", e)
+                } finally {
                     WellnessApplication.session.clear()
-                    val intent =  Intent(requireContext(), LoginActivity::class.java)
-                    startActivity(intent)
-                    requireActivity().finish()
                 }
+                if (!isActive) return@launch
+                startActivity(Intent(requireContext(), LoginActivity::class.java))
+                requireActivity().finish()
             }
         }
     }

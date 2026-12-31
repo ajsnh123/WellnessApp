@@ -9,6 +9,7 @@ import com.example.wellnessapp.R
 import com.example.wellnessapp.databinding.RowReminderBinding
 import com.example.wellnessapp.model.Reminder
 
+// Author: ajsnh123
 class ReminderAdapter(
     private val context: Context,
     private val reminders: List<Reminder>,

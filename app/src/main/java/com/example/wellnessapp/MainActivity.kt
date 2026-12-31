@@ -10,6 +10,7 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.example.wellnessapp.databinding.ActivityMainBinding
 
+// Author: ajsnh123
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding

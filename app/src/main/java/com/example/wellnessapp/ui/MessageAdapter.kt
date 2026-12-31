@@ -8,6 +8,7 @@ import android.widget.BaseAdapter
 import com.example.wellnessapp.databinding.RowMessageBinding
 import com.example.wellnessapp.model.ChatMessage
 
+// Author: ajsnh123
 class MessageAdapter(
     private val context: Context,
     private val messages: List<ChatMessage>

@@ -22,6 +22,7 @@ import com.example.wellnessapp.network.RetrofitClient
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+// Author: ajsnh123 (original), Chen Qijiang (updates)
 class InsightsFragment : Fragment() {
 
     private var _binding: FragmentInsightsBinding? = null
@@ -211,6 +212,8 @@ class InsightsFragment : Fragment() {
             WellnessApplication.session.clear()
             startActivity(Intent(requireContext(), LoginActivity::class.java))
             requireActivity().finish()
+        } else if (code == 503) {
+            showToast(getString(R.string.ai_unavailable))
         } else {
             showToast(getString(R.string.error_unknown, code))
         }

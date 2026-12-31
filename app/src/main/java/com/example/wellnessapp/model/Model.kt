@@ -1,34 +1,40 @@
 package com.example.wellnessapp.model
 
+// Author: ajsnh123
 data class RegisterRequest(
     val username: String,
     val password: String,
     val displayName: String? = null
 )
 
+// Author: ajsnh123
 data class LoginRequest(
     val username: String,
     val password: String
 )
 
+// Author: ajsnh123
 data class UserDto(
     val id: Long,
     val username: String,
     val displayName: String? = null
 )
 
+// Author: ajsnh123
 data class LoginResponse(
     val token: String,
     val expiresAt: String,
     val user: UserDto
 )
 
+// Author: ajsnh123
 data class ProblemDetails(
     val status: Int? = null,
     val title: String? = null,
     val errors: Map<String, List<String>>? = null
 )
 
+// Author: ajsnh123
 data class HealthRecord(
     val id: Long,
     val recordType: String,
@@ -45,6 +51,7 @@ data class HealthRecord(
     val updatedAt: String
 )
 
+// Author: ajsnh123
 data class SleepDetail(
     val lightMinutes: Int? = null,
     val deepMinutes: Int? = null,
@@ -54,6 +61,7 @@ data class SleepDetail(
     val dataSource: String? = null
 )
 
+// Author: ajsnh123
 data class RecordRequest(
     val recordType: String,
     val recordDate: String,
@@ -63,15 +71,18 @@ data class RecordRequest(
     val exerciseType: String? = null
 )
 
+// Author: ajsnh123
 data class ChatRequest(
     val message: String
 )
 
+// Author: ajsnh123
 data class ChatSource(
     val title: String,
     val page: Int?
 )
 
+// Author: ajsnh123
 data class ChatResponse(
     val id: Long,
     val reply: String,
@@ -79,6 +90,7 @@ data class ChatResponse(
     val createdAt: String
 )
 
+// Author: ajsnh123
 data class ChatMessage(
     val id: Long,
     val role: String,
@@ -87,6 +99,7 @@ data class ChatMessage(
     val createdAt: String
 )
 
+// Author: ajsnh123
 data class SummaryResponse(
     val from: String,
     val to: String,
@@ -94,6 +107,7 @@ data class SummaryResponse(
     val averages: SummaryAverages
 )
 
+// Author: ajsnh123
 data class SummaryDay(
     val date: String,
     val sleepHours: Double,
@@ -103,6 +117,7 @@ data class SummaryDay(
     val mood: Double?
 )
 
+// Author: ajsnh123
 data class SummaryAverages(
     val sleepHours: Double?,
     val sleepDays: Int,
@@ -111,6 +126,7 @@ data class SummaryAverages(
     val waterDays: Int
 )
 
+// Author: ajsnh123
 data class Goal(
     val goalType: String,
     val targetValue: Double,
@@ -118,16 +134,19 @@ data class Goal(
     val active: Boolean
 )
 
+// Author: ajsnh123
 data class GoalRequest(
     val goalType: String,
     val targetValue: Double,
     val active: Boolean
 )
 
+// Author: ajsnh123
 data class AnalyseRequest(
     val focus: String? = null
 )
 
+// Author: ajsnh123
 data class AgentRun(
     val runId: Long,
     val status: String,
@@ -136,6 +155,7 @@ data class AgentRun(
     val pendingActionIds: List<Long>
 )
 
+// Author: ajsnh123
 data class PendingAction(
     val id: Long,
     val actionType: String,
@@ -143,6 +163,7 @@ data class PendingAction(
     val status: String
 )
 
+// Author: ajsnh123
 data class Reminder(
     val id: Long,
     val title: String,
@@ -151,6 +172,7 @@ data class Reminder(
     val source: String
 )
 
+// Author: ajsnh123
 data class Preferences(
     val allowAutoReminders: Boolean,
     val allowNotifications: Boolean,

@@ -15,9 +15,11 @@ import com.example.wellnessapp.databinding.FragmentChatBinding
 import com.example.wellnessapp.model.ChatRequest
 import com.example.wellnessapp.model.PendingAction
 import com.example.wellnessapp.network.RetrofitClient
+import com.example.wellnessapp.network.problem
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+// Author: ajsnh123 (original), Chen Qijiang (updates)
 class ChatFragment : Fragment() {
 
     private var _binding: FragmentChatBinding? = null
@@ -83,9 +85,13 @@ class ChatFragment : Fragment() {
             try {
                 val response = RetrofitClient.api.sendMessage(ChatRequest(message))
                 if (response.isSuccessful) {
-                    binding.editMessage.text.clear()
+                    if (binding.editMessage.text.toString().trim() == message) binding.editMessage.text.clear()
                     loadHistory()
                     loadActions()
+                } else if (response.code() == 503) {
+                    showMessage(getString(R.string.ai_unavailable))
+                } else if (response.code() == 400) {
+                    binding.editMessage.error = response.problem()?.title
                 } else if (response.code() == 401) {
                     goToLogin()
                 } else {

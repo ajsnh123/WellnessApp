@@ -3,6 +3,7 @@ package com.example.wellnessapp.data
 import android.content.Context
 import com.example.wellnessapp.model.LoginResponse
 
+// Author: ajsnh123
 class SessionManager(context: Context) {
 
     private val prefs = context.getSharedPreferences("session", Context.MODE_PRIVATE)
